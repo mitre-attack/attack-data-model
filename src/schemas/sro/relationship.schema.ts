@@ -47,6 +47,13 @@ export const validRelationshipObjectTypes = [
   stixTypeSchema.enum['x-mitre-asset'],
 ];
 
+const validRevocationObjectTypes = [
+  ...validRelationshipObjectTypes,
+  stixTypeSchema.enum['x-mitre-tactic'],
+  stixTypeSchema.enum['x-mitre-matrix'],
+  stixTypeSchema.enum['x-mitre-data-source'],
+];
+
 type RelationshipMap = Record<RelationshipType, { source: StixType[]; target: StixType[] }>;
 
 const relationshipMap: RelationshipMap = {
@@ -88,8 +95,8 @@ const relationshipMap: RelationshipMap = {
     target: [stixTypeSchema.enum['x-mitre-asset']],
   },
   'revoked-by': {
-    source: validRelationshipObjectTypes,
-    target: validRelationshipObjectTypes,
+    source: validRevocationObjectTypes,
+    target: validRevocationObjectTypes,
   },
 } as const;
 
