@@ -24,6 +24,8 @@ const supportedMitreShortNames = [
   'privilege-escalation',
   'lateral-movement',
   'defense-evasion',
+  'stealth',
+  'defense-impairment',
   'exfiltration',
   'discovery',
   'collection',

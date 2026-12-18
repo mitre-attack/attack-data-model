@@ -81,6 +81,14 @@ describe('tacticSchema', () => {
     });
 
     describe('x_mitre_shortname', () => {
+      it.each(['stealth', 'defense-impairment', 'defense-evasion'])(
+        'should accept the tactic short name %s',
+        (shortname) => {
+          const result = tacticSchema.parse({ ...minimalTactic, x_mitre_shortname: shortname });
+          expect(result.x_mitre_shortname).toBe(shortname);
+        },
+      );
+
       testField('x_mitre_shortname', 'invalid-shortname');
     });
 
